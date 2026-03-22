@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donna Fina | Escovas de Assinatura</title>
+  <meta name="description" content="Portfólio digital elegante e minimalista das escovas do salão Donna Fina.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --white: #ffffff;
+      --black: #111111;
+      --text: #1a1a1a;
+      --muted: #666666;
+      --gold: #b8945b;
+      --line: rgba(17, 17, 17, 0.12);
+      --gold-soft: rgba(184, 148, 91, 0.10);
+      --max-width: 1050px;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      background: linear-gradient(to bottom, #ffffff 0%, #fcfbf8 100%);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--black);
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-top: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      padding: 110px 0 80px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      max-width: 10ch;
+      margin-bottom: 22px;
+      color: var(--black);
+    }
+
+    .hero p {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: 40px 0 90px;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--black);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    .brush-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(184, 148, 91, 0.35);
+    }
+
+    .card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(184,148,91,0.08), #ffffff 45%);
+    }
+
+    .number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(184, 148, 91, 0.22);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+      color: var(--black);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .about-box {
+      margin-top: 28px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .about-box p {
+      max-width: 70ch;
+      color: var(--muted);
+    }
+
+    .contact-panel {
+      border-radius: 28px;
+      background: #111111;
+      color: #f7f4ef;
+      padding: 42px 34px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .contact-panel p {
+      color: rgba(247,244,239,0.78);
+      max-width: 48ch;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .contact-item {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      padding: 0 0 36px;
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .section-header,
+      .brush-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .card.featured {
+        grid-column: span 1;
+      }
+
+      .hero {
+        padding: 88px 0 56px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 0;
+      }
+
+      nav ul {
+        gap: 14px 18px;
+      }
+
+      .card,
+      .about-box,
+      .contact-panel {
+        padding: 24px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div>
+        <div class="brand-title">Donna Fina</div>
+        <div class="brand-subtitle">Escovas de Assinatura</div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#introducao">Introdução</a></li>
+          <li><a href="#escovas">Escovas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="introducao">
+      <div class="container">
+        <span class="eyebrow">Portfólio Digital</span>
+        <h1>Elegância em movimento.</h1>
+        <p>
+          Na Donna Fina, cada escova é concebida como uma assinatura de beleza:
+          leve, refinada e memorável. Inspirada no universo da alta costura,
+          nossa coleção traduz luxo, feminilidade e sofisticação em finalizações
+          que valorizam a presença de cada mulher com naturalidade e exclusividade.
+        </p>
+        <div class="hero-badge">Texto, respiro visual e sofisticação como linguagem.</div>
+      </div>
+    </section>
+
+    <section id="escovas">
+      <div class="container">
+        <div class="section-header">
+          <h2>Coleção de Escovas</h2>
+          <p>
+            Uma seleção de cinco finalizações autorais, criadas para expressar
+            brilho, caimento, volume e identidade com um toque de luxo discreto.
+          </p>
+        </div>
+
+        <div class="brush-grid">
+          <article class="card featured">
+            <div class="number">01</div>
+            <h3>Escova Chanel Elegance</h3>
+            <p>
+              Uma finalização clássica e impecável, com brilho refinado e
+              caimento suave. Ideal para quem busca uma beleza atemporal,
+              polida e naturalmente sofisticada.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="number">02</div>
+            <h3>Escova Gucci Wave Cascade</h3>
+            <p>
+              Ondas amplas e marcantes que criam movimento com glamour e
+              personalidade. Perfeita para um visual impactante, moderno e exuberante.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="number">03</div>
+            <h3>Escova Dior Velvet Blowout</h3>
+            <p>
+              Maciez extrema, volume equilibrado e acabamento sedoso. Uma escova
+              delicada e luxuosa, feita para realçar a leveza e o toque aveludado dos fios.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="number">04</div>
+            <h3>Escova Prada Sleek Lumière</h3>
+            <p>
+              Lisa, elegante e luminosa, com acabamento limpo e brilho espelhado.
+              Indicada para quem prefere uma presença minimalista, chique e precisa.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="number">05</div>
+            <h3>Escova Valentino Golden Volume</h3>
+            <p>
+              Volume sofisticado na medida certa, com leveza e imponência.
+              Uma proposta glamorosa para quem deseja fios encorpados e uma beleza de destaque.
+            </p>
+          </article>
+        </div>
+
+        <div class="about-box">
+          <p>
+            Cada escova da Donna Fina vai além do serviço: é uma expressão de estilo,
+            técnica e sensibilidade. Este portfólio celebra a beleza em sua forma mais
+            elegante — limpa, refinada e exclusiva.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <span class="eyebrow">Contato</span>
+            <h2>Agende sua experiência Donna Fina</h2>
+            <p>
+              Atendimento personalizado para quem valoriza acabamento impecável,
+              presença sofisticada e uma experiência de beleza com assinatura autoral.
+            </p>
+          </div>
+
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="label">Salão</span>
+              Donna Fina Salão de Beleza
+            </div>
+
+            <div class="contact-item">
+              <span class="label">Telefone</span>
+              (00) 0000-0000
+            </div>
+
+            <div class="contact-item">
+              <span class="label">WhatsApp</span>
+              (00) 00000-0000
+            </div>
+
+            <div class="contact-item">
+              <span class="label">Instagram</span>
+              @donnafina
+            </div>
+
+            <div class="contact-item">
+              <span class="label">Endereço</span>
+              Inserir endereço do salão
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Donna Fina. Todos os direitos reservados.</span>
+      <span>Design minimalista · Preto, branco e dourado</span>
+    </div>
+  </footer>
+
+</body>
+</html>
